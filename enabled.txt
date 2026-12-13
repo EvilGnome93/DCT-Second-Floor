@@ -1,1 +1,0 @@
-This file turns the mod on in UE4SS. Delete it to turn the mod off.
