@@ -1,0 +1,29 @@
+{
+  "id": "DCT_SecondFloor",
+  "name": "Second Floor",
+  "version": "1.1.0",
+  "author": "TheBeepBoop",
+  "description": "Buy a second floor for the Datacenter Hall on the Locations page, with stairs, rails, lights, radiation shielding for the staff below or above, and floor sockets that carry power, air, network, water and drain between the floors.",
+  "min_modkit": "0.2.1",
+  "multiplayer": "any",
+  "settings": [
+    { "key": "PriceShare", "type": "number", "default": 0.5, "min": 0, "max": 2, "step": 0.05,
+      "label": "Floor price",
+      "help": "Share of what the game asks for the Datacenter Hall (0.5 = half). The floor with the open middle costs 75% of this. Removing the floor pays half back." },
+    { "key": "ShieldPriceShare", "type": "number", "default": 0.25, "min": 0, "max": 2, "step": 0.05,
+      "label": "Radiation shielding price",
+      "help": "Share of what the floor cost. With shielding, reactors upstairs no longer reach the staff below." },
+    { "key": "NeighbourRules", "type": "bool", "default": true,
+      "label": "Floors ignore each other's placement rules",
+      "help": "Machines on one floor ignore the socket cells, service room, clearances, radiation zone and glow rings of machines on the other floor. Switches itself off if the game ever closes while it starts up." },
+    { "key": "CablesOnStairs", "type": "bool", "default": true,
+      "label": "Cables follow the stairs",
+      "help": "A cable between the floors that you lay along the stairs lies on the steps instead of hovering at the top's height. Cables not laid along the stairs go straight up through the floor." },
+    { "key": "FloorSockets", "type": "bool", "default": true,
+      "label": "Floor sockets",
+      "help": "A repeater downstairs and one of the same kind right over it upstairs (2 m apart at most) are joined through the floor: plug a cable into either and the other gets it. Power, Air, Network, Water, Drain, MV and HV Repeaters. Each pair looks like a wall socket, and buying the floor places a free pair of each kind against the wall by the stairs." },
+    { "key": "DebugLog", "type": "bool", "default": true,
+      "label": "Keep a debug log in Documents",
+      "help": "Copies this game's log to Documents\\DCT debug log.txt (the game before's is kept too), to send when something goes wrong. Ctrl+F10 marks a moment. Nothing is sent anywhere." }
+  ]
+}
