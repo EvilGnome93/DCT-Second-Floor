@@ -13,6 +13,7 @@ local Floors = require("floors")
 local Locations = require("locations")
 local Debug = require("debuglog")
 local Cables = require("cables")
+local WallHeights = require("wallheights")
 local Config = DCT.LoadConfig({ PriceShare = 0.5, ShieldPriceShare = 0.25, NeighbourRules = true, CablesOnStairs = true, FloorSockets = true, DebugLog = true })
 Floors.PriceShare = tonumber(Config.PriceShare) or Floors.PriceShare
 Floors.ShieldShare = tonumber(Config.ShieldPriceShare) or Floors.ShieldShare
@@ -39,6 +40,7 @@ end)
 DCT.GameLoop(200, function() if not Settling() then Run(Locations.Tick) end end, ModName)
 DCT.GameLoop(300, function() if not Settling() then Run(Floors.WatchBuild) end end, ModName)
 DCT.GameLoop(1000, function() if not Settling() then Run(Floors.Tick) end end, ModName)
+DCT.GameLoop(250, function() if not Settling() then Run(function() WallHeights.Tick(Floors.Stairs(), DCT.GetPlayerController(), Log) end) end end, ModName)
 Cables.Init(Log, Config.CablesOnStairs ~= false)
 Cables.InitSockets(Config.FloorSockets ~= false, Report, DCT.IsHost, Floors.LookMaterial)
 DCT.GameLoop(1000, function() if not Settling() then Run(function() Cables.Tick(Floors.Stairs()) end) end end, ModName)
@@ -53,6 +55,7 @@ if DebugOn then
 end
 RegisterInitGameStatePostHook(function()
     DCT.Unsettle()
+    WallHeights.Reset(Log)
     Locations.OnWorldChanged()
     Floors.OnWorldChanged()
     Cables.OnWorldChanged()

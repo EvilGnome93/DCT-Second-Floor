@@ -33,6 +33,9 @@ Good to know
   downstairs can block a spot right above it upstairs. An experimental fix is in config.lua
   (NeighbourRules), off by default because it crashed the game in testing.
 - Cables between the floors go straight through the floor.
+- Wall shelves, wall signs and posters work upstairs. The game hangs them at fixed heights above the ground floor,
+  so while you hold one upstairs, those heights are raised by the floor's height (wallheights.lua). Cables keep the
+  game's own heights: they already count from the floor they are on.
 - Single player: in co-op, other players don't see the floor.
 - Files it keeps in ue4ss\Mods: DCT_SecondFloor.floor.txt (where the floor is),
   DCT_SecondFloor.floorlook.txt (the hall floor's colours, measured once),
